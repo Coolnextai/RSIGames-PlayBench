@@ -14,7 +14,10 @@ REFERENCE = dict(zip(STAGES, (1600, 1800, 1500)))
 
 def episode_score(row):
     stage = row["stage"]
-    if row["cleared"] == "0":
+    cleared = row.get("cleared")
+    if cleared not in ("0", "1"):
+        raise ValueError(f"Invalid cleared flag for {row['episode']}: {cleared!r}; expected 0 or 1")
+    if cleared == "0":
         progress = (int(row["max_x"]) - 40) / (GOAL[stage] - 40)
         return min(69.9, round(70 * max(0, min(1, progress)), 2))
     survival = 1.5 if int(row["hurt_count"]) else (5 if int(row["final_power_level"]) >= 1 else 3.5)

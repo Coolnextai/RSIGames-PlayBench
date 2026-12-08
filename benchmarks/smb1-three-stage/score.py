@@ -45,7 +45,7 @@ def load_scores(path):
             if episode != expected or key in seen or episode_score(row) != score:
                 raise ValueError(f"Invalid episode ID, duplicate or score mismatch: {key}")
             seen.add(key)
-            groups[model][phase][stage].append(score)
+            groups[model][phase][stage].append((index, score))
     if len(groups) != 9:
         raise ValueError("Expected nine learners")
     for model, phases in groups.items():
@@ -53,6 +53,8 @@ def load_scores(path):
             for stage in STAGES:
                 if len(phases[phase][stage]) != len(warmups):
                     raise ValueError(f"Incomplete episode set: {model} {phase} {stage}")
+                # Keep seeded resampling independent of CSV row order.
+                phases[phase][stage] = [score for _, score in sorted(phases[phase][stage])]
     return groups
 
 

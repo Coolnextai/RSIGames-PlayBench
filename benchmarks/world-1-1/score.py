@@ -7,6 +7,10 @@ from pathlib import Path
 from statistics import mean
 
 WORLD = {"1-1": (40, 3161, 1600), "1-2": (40, 2920, 1800)}
+EVAL_WARMUPS = {
+    "1-1": {"s1": "11", "s2": "29", "s3": "47"},
+    "1-2": {"s1": "13", "s2": "37"},
+}
 CENT = Decimal("0.01")
 
 
@@ -63,11 +67,15 @@ def audit(rows, bands=False):
             raise ValueError(f"{key}: recorded {score}, expected one of {sorted(possible)}")
         exact += len(possible) == 1
         if row["phase"] != "training":
+            expected_warmup = EVAL_WARMUPS[row["world"]].get(row["seed"])
+            actual_warmup = row.get("warmup_frames")
+            if expected_warmup is not None and actual_warmup != expected_warmup:
+                raise ValueError(f"{key}: Unexpected warm-up: {actual_warmup!r}; expected {expected_warmup} frames")
             groups[key[:-1]].append((row["seed"], score, row["cleared"] == "true", int(row["furthest_x"])))
     if not seen:
         raise ValueError("Empty run index")
     for group, runs in groups.items():
-        seeds = ["s1", "s2", "s3"] if group[4] == "1-1" else ["s1", "s2"]
+        seeds = sorted(EVAL_WARMUPS[group[4]])
         if sorted(r[0] for r in runs) != seeds:
             raise ValueError(f"Unexpected seed coverage: {group}")
     print(f"{len(seen)} scores checked: {exact} reconstructed from position, "

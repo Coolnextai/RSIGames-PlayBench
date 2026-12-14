@@ -15,8 +15,9 @@ SPEC.loader.exec_module(SCORE)
 
 
 def record(**changes):
-    row = dict(tier="basic", model="example", phase="eval", learning_rounds="0",
-               world="1-1", seed="s1", score="0", cleared="false", furthest_x="40")
+    row = dict(tier="basic", model="example", phase="evaluation", learning_rounds="0",
+               world="1-1", seed="s1", score="0", cleared="false", furthest_x="40",
+               warmup_frames={"s1": "11", "s2": "29", "s3": "47"}.get(changes.get("seed", "s1"), ""))
     return {**row, **changes}
 
 
@@ -47,6 +48,22 @@ class WholeLevelScoreTest(unittest.TestCase):
         with redirect_stdout(output), self.assertRaisesRegex(ValueError, "Unexpected seed coverage"):
             SCORE.audit(rows)
         self.assertEqual(output.getvalue(), "")
+
+    def test_warmup_must_match_seed_before_any_results(self):
+        # Keep all seed names and scores intact, but give s1 the wrong phase
+        # of enemy movement. This must fail for both report formats.
+        with (BENCHMARK / "runs.csv").open(encoding="utf-8", newline="") as source:
+            archive = list(csv.DictReader(source))
+        for world, wrong_warmup in (("1-1", "29"), ("1-2", "11")):
+            for bands in (False, True):
+                with self.subTest(world=world, bands=bands):
+                    rows = [dict(row) for row in archive]
+                    row = next(r for r in rows if (r["world"], r["seed"]) == (world, "s1"))
+                    row["warmup_frames"] = wrong_warmup
+                    output = io.StringIO()
+                    with redirect_stdout(output), self.assertRaisesRegex(ValueError, "Unexpected warm-up"):
+                        SCORE.audit(rows, bands=bands)
+                    self.assertEqual(output.getvalue(), "")
 
     def test_published_run_archive(self):
         output = io.StringIO()

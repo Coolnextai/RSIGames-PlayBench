@@ -3,7 +3,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 BENCHMARK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BENCHMARK))
@@ -68,7 +68,9 @@ class ReleaseTests(unittest.TestCase):
             included = flagged[key(entry)]
             self.assertEqual(float(entry["replacement_score"]), float(included["score"]))
             self.assertEqual(entry["warmup_ticks"], included["warmup_ticks"])
-            self.assertTrue(entry["reason"] and entry["replay_evidence"])
+            self.assertTrue(entry["reason"])
+            expected_evidence = PurePosixPath(included["video"]).with_name("result.json")
+            self.assertEqual(entry["replay_evidence"], expected_evidence.as_posix(), key(entry))
 
     def test_display_scale_and_zero_stage(self):
         stages = {s: [12, 12, 12] for s in score.STAGES}

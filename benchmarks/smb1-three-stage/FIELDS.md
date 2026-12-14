@@ -10,7 +10,7 @@
 | episode | eval_STAGE_s1/s2/s3 for baseline and frozen retests, r01-STAGE through r06-STAGE for training. |
 | warmup_ticks | 起跑预热帧数。Frames advanced before the run starts. |
 | score | 纳入统计的单局分 (0–100). Per-episode points before any cross-stage aggregation. |
-| cleared | 1 = stage cleared, 0 = unfinished. All 81 frozen rows have 0. |
+| cleared | 1 = stage cleared, 0 = unfinished. All 90 frozen rows have 0. |
 | max_x | 本局达到的最远横坐标。Maximum horizontal position in game coordinates. |
 | active_play_ticks | 活跃游玩帧数。Active play ticks used for the clear speed bonus. |
 | hurt_count | 本局受伤次数。Damage events during the run. |

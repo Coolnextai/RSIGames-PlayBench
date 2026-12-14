@@ -59,7 +59,7 @@ PlayBench 关注的问题是：**一个模型能否通过亲自玩、观察结�
 ## 解读时请注意
 
 - **成绩来自固定条件。** 结果对应本批发布的三个关卡、三个开局时机、执行器与预算，换用其他关卡或条件时，排名可能不同。
-- **每关样本量较小。** 每个模型每关复测 3 局，冻结 H 相差很小的模型（如 Gemini 4 Carbon、Step 5、GLM 5.4，相差约 0.1）在本批中成绩相近，不宜据此判断能力高下。
+- **每关样本量较小。** 每个模型每关复测 3 局，冻结得分接近的模型（如 Qwen4 Max 与 MiniMax M4，或 Step 5 与 Gemini 4 Carbon）在本批中成绩相近，不宜据此判断能力高下。
 - **测试关卡与训练关卡相同。** 冻结复测衡量的是规则在已练习关卡上的效果，不代表在新关卡上的表现。
 - **少数对局为补跑。** 因宿主启动异常或执行器连续报错而补跑的对局，均逐局列在[补跑记录](README.md#replays)中，原局与替代局证据可在发布包中核对。
 
@@ -71,4 +71,4 @@ PlayBench 关注的问题是：**一个模型能否通过亲自玩、观察结�
 make verify
 ```
 
-脚本逐局核对单局分，并重新计算基础 H、冻结 H 与 ΔH。完整录像与源码见[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)，字段定义见 [FIELDS.md](FIELDS.md)。
+脚本逐局核对单局分，并重新计算基础得分、冻结得分与 Δ。完整录像与源码见[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)，字段定义见 [FIELDS.md](FIELDS.md)。

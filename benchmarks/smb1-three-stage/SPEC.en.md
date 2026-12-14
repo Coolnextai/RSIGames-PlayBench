@@ -31,7 +31,7 @@ The training and retest executor ID is `gemini-4-hydrogen`. Inspect result.json 
 - For an unfinished run, clamp (max_x − 40) / (goal x − 40) to [0, 1], multiply by 70, round to two decimals and cap at 69.9.
 - A clear earns 80 plus survival and speed bonuses, capped at 100. Damage yields 1.5 survival points. With no damage, final power ≥1 earns 5, otherwise 3.5. Speed earns 15 × min(1, reference ticks / max(1, active_play_ticks)), rounded to two decimals.
 - Calculate each phase separately. Average the three episode scores per stage, then take the arithmetic mean of the three unrounded stage means multiplied by 2 as the overall score. Sort by frozen score. Phase difference Δ = frozen score − baseline score. Training scores describe the training sessions.
-- The release display scale was chosen after collection. D = 60H/19 for H ≤ 19 and D = 60 + 40(H−19)/81 otherwise. It preserves rank order and has different slopes in the two ranges. The display-score difference is D(frozen H) − D(baseline H). Round aggregates to two decimals only for presentation. [Reference implementation](score.py)
+- Intermediate calculations retain full precision; round aggregates to two decimals only for presentation. [Reference implementation](score.py)
 
 ## Replays and verification
 

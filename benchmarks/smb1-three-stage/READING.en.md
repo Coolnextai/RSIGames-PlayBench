@@ -59,7 +59,7 @@ Suggested order: **compare rule quality with frozen score, use baseline score to
 ## Keep in mind
 
 - **Results reflect fixed conditions.** They apply to the three stages, three start timings, executor and budgets in this release; rankings may differ under other conditions.
-- **Samples per stage are small.** Each learner has three retest episodes per stage. Learners with nearly equal frozen H (for example Gemini 4 Carbon, Step 5 and GLM 5.4, about 0.1 apart) performed similarly in this release; the gaps do not establish a difference in ability.
+- **Samples per stage are small.** Each learner has three retest episodes per stage. Learners with close frozen scores (for example Qwen4 Max and MiniMax M4, or Step 5 and Gemini 4 Carbon) performed similarly in this release; small gaps do not establish a difference in ability.
 - **Retest stages are the training stages.** Frozen retests measure rules on stages the learner has practised, not performance on new stages.
 - **A few episodes were replayed.** Episodes replaced after a host boot fault or repeated executor errors are listed one by one in the [replay log](README.en.md#replays), with evidence for both runs in the release package.
 
@@ -71,4 +71,4 @@ From the repository root:
 make verify
 ```
 
-The script checks every episode score and recomputes baseline H, frozen H and ΔH. Full videos and source are in the [release package](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05); field definitions are in [FIELDS.md](FIELDS.md).
+The script checks every episode score and recomputes baseline score, frozen score and Δ. Full videos and source are in the [release package](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05); field definitions are in [FIELDS.md](FIELDS.md).

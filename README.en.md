@@ -12,9 +12,9 @@ Models write rules from each game. PlayBench compares their scores with those of
 
 ## Super Mario Bros. · Before and after self-learning
 
-**Eight of ten models scored higher after self-learning.** Mean score across the ten models rose from 22.19 to 32.17, about 45%. The retest scored higher in 71 of 90 pairs matched by stage and starting time.
+**Eight of ten models scored higher in the frozen retest after self-learning.** Mean score rose from 22.19 to 32.17, about 45%. The retest scored higher in 71 of 90 pairs matched by stage and starting time.
 
-**GPT-6.3 Astra led in final score (41.88), while MiniMax M4 led in gain (+21.10).** GPT-6.3 Astra gained 18.89 points (+82%) over its baseline, followed by Qwen4 Max (38.70) and MiniMax M4 (37.75).
+**GPT-6.3 Astra led the retest with 41.88 points**, followed by Qwen4 Max (38.70) and MiniMax M4 (37.75). **MiniMax M4 posted the largest absolute gain (+21.10 points, +127%)**, with GPT-6.3 Astra second (+18.89 points, +82% over baseline).
 
 Each model first plays the three stages itself. During self-learning, it reviews each episode and revises control rules while Gemini 4 Hydrogen plays. After six practice episodes per stage, Hydrogen retests the frozen rules at the same three start timings. The score change includes the effects of switching both the rules and the player.
 

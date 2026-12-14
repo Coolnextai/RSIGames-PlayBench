@@ -31,8 +31,24 @@ class ScoringTest(unittest.TestCase):
                          dict(completion=50, reliability=100, efficiency=50, generalization=100))
         self.assertEqual(report["baseline"]["outcomes"]["runtime_timeout"], 1)
         paired = report["comparison"]
-        self.assertEqual((paired["matched_cases"], paired["gained_successes"], paired["lost_successes"]), (3, 2, 1))
+        self.assertEqual((paired["matched_cases"], paired["verified_pairs"],
+                          paired["gained_successes"], paired["lost_successes"]), (3, 2, 1, 1))
         self.assertEqual(paired["dimension_deltas"]["generalization"], 100)
+
+    def test_runtime_incidents_are_neither_gameplay_gains_nor_losses(self):
+        for outcome in ("runtime_timeout", "runtime_error", "invalid_receipt", "interrupted"):
+            with self.subTest(outcome=outcome):
+                def incident(case_id):
+                    return dict(case_id=case_id, outcome=outcome, reason="synthetic runtime incident")
+
+                candidate = results(episode("s1"), incident("s2"), episode("h", "failure"))
+                baseline = results(incident("s1"), episode("s2"), episode("h"), label="baseline")
+                report = score_suite(self.suite, candidate, baseline)
+                paired = report["comparison"]
+                self.assertEqual(paired["gained_successes"], 0)
+                self.assertEqual(paired["lost_successes"], 1)
+                self.assertEqual((paired["matched_cases"], paired["verified_pairs"]), (3, 1))
+                self.assertEqual(report["candidate"]["outcomes"][outcome], 1)
 
     def test_equal_weighting_by_task_and_game(self):
         cases = [case(f"s{i}", "standard") for i in range(6)] + [case("h", "holdout")]

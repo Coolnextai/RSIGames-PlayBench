@@ -49,7 +49,7 @@
 | `success`、`failure`、`action_budget`、`time_budget` | `native_actions`、`elapsed_ms`，以及指向游戏回执或回放终局的 `evidence`。 |
 | `runtime_timeout`、`runtime_error`、`invalid_receipt`、`interrupted` | `reason`，以及能采集到的原生动作数和耗时。 |
 
-评分器读取已经按游戏语义判定的结果，并检查记录、预算和匹配关系。回执内容由游戏适配器或回放验证器核验。缺失局保留在预定局数中，报告列出缺失项并将总分标为 `null`。单份结果可独立评分，也可以额外提供同一清单的基线结果进行配对。
+评分器读取已经按游戏语义判定的结果，并检查记录、预算和匹配关系。回执内容由游戏适配器或回放验证器核验。缺失局保留在预定局数中，报告列出缺失项并将总分标为 `null`。单份结果可独立评分，也可以额外提供同一清单的基线结果进行配对。 配对报告区分两边均有记录的 `matched_cases` 与两边均有可核验游戏结果的 `verified_pairs`；只在后者统计胜负变化。运行故障仍显示在各组的结果分布与可靠性指标中。
 
 ```sh
 python3 tools/generic_score.py suite.json results.json

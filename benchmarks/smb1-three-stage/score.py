@@ -46,8 +46,8 @@ def load_scores(path):
                 raise ValueError(f"Invalid episode ID, duplicate or score mismatch: {key}")
             seen.add(key)
             groups[model][phase][stage].append(score)
-    if len(groups) != 9:
-        raise ValueError("Expected nine learners")
+    if len(groups) != 10:
+        raise ValueError("Expected ten learners")
     for model, phases in groups.items():
         for phase, warmups in WARMUPS.items():
             for stage in STAGES:
@@ -56,21 +56,21 @@ def load_scores(path):
     return groups
 
 
-def display_score(h):
-    return 60 * h / 19 if h <= 19 else 60 + 40 * (h - 19) / 81
+def display_score(mean_value):
+    return 2 * mean_value
 
 
 def aggregate(stages):
     means = [statistics.mean(stages[s]) for s in STAGES]
-    return statistics.harmonic_mean(means), means
+    return display_score(statistics.mean(means)), means
 
 
 def leaderboard(path):
-    """Return the original display-score tuple format for existing callers."""
+    """Return the display-score tuple format for existing callers."""
     results = []
     for model, phases in load_scores(path).items():
-        h, means = aggregate(phases["blind"])
-        results.append((display_score(h), model, *means))
+        total, means = aggregate(phases["blind"])
+        results.append((total, model, *means))
     return sorted(results, reverse=True)
 
 
@@ -83,7 +83,7 @@ def rank_intervals(groups, repetitions=5000, seed=42):
         for model in sorted(groups):
             stages = groups[model]["blind"]
             means = [sum(rng.choices(stages[s], k=3)) / 3 for s in STAGES]
-            draw[model] = statistics.harmonic_mean(means)
+            draw[model] = display_score(statistics.mean(means))
         for model, value in draw.items():
             ranks[model].append(1 + sum(other > value for other in draw.values()))
     result = {}
@@ -95,16 +95,16 @@ def rank_intervals(groups, repetitions=5000, seed=42):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ci", action="store_true", help="include 90% conditional rank intervals")
+    parser.add_argument("--ci", action="store_true", help="include 90%% conditional rank intervals")
     args = parser.parse_args()
     groups = load_scores(CSV_PATH)
     intervals = rank_intervals(groups) if args.ci else {}
-    print("Model                  Base H  Frozen H   Delta H  Display     1-1     2-1     1-4"
+    print("Model                   Base    Frozen     Delta     1-1     2-1     1-4"
           + ("  Rank 90%" if args.ci else ""))
     for model in sorted(groups, key=lambda m: aggregate(groups[m]["blind"])[0], reverse=True):
         base, _ = aggregate(groups[model]["evaluation"])
         frozen, means = aggregate(groups[model]["blind"])
-        line = f"{model:20} {base:8.2f} {frozen:9.2f} {frozen-base:+9.2f} {display_score(frozen):8.2f}"
+        line = f"{model:20} {base:7.2f} {frozen:9.2f} {frozen-base:+9.2f}"
         line += "".join(f" {v:7.2f}" for v in means)
         if args.ci:
             lo, hi = intervals[model]

@@ -4,7 +4,7 @@
 
 Models write rules from each game. PlayBench compares their scores with those of a shared executor following their rules.
 
-[![Models: 9](https://img.shields.io/badge/Models-9-38678a)](benchmarks/smb1-three-stage/README.en.md) [![Improved: 7/9](https://img.shields.io/badge/Improved-7%2F9-1a15af)](benchmarks/smb1-three-stage/README.en.md) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
+[![Models: 10](https://img.shields.io/badge/Models-10-38678a)](benchmarks/smb1-three-stage/README.en.md) [![Improved: 8/10](https://img.shields.io/badge/Improved-8%2F10-1a15af)](benchmarks/smb1-three-stage/README.en.md) [![Code: Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-38678a)](LICENSE) [![Docs and data: CC BY 4.0](https://img.shields.io/badge/Docs_%26_data-CC_BY_4.0-776b55)](LICENSES/CC-BY-4.0.txt)
 
 **English** · [简体中文](README.md)
 
@@ -12,21 +12,21 @@ Models write rules from each game. PlayBench compares their scores with those of
 
 ## Super Mario Bros. · Before and after self-learning
 
-**Seven of nine models scored higher after self-learning.** Mean H across the nine models rose from 9.88 to 13.81, about 40%. The retest scored higher in 63 of 81 pairs matched by stage and starting time.
+**Eight of ten models scored higher after self-learning.** Mean score across the ten models rose from 22.19 to 32.17, about 45%. The retest scored higher in 71 of 90 pairs matched by stage and starting time.
 
-**MiniMax M4 led in both final score and gain.** Its H rose from 6.35 to 18.62, a gain of 12.27 points. Its final score was nearly 3× its baseline.
+**GPT-6.3 Astra led in final score (41.88), while MiniMax M4 led in gain (+21.10).** GPT-6.3 Astra gained 18.89 points (+82%) over its baseline, followed by Qwen4 Max (38.70) and MiniMax M4 (37.75).
 
 Each model first plays the three stages itself. During self-learning, it reviews each episode and revises control rules while Gemini 4 Hydrogen plays. After six practice episodes per stage, Hydrogen retests the frozen rules at the same three start timings. The score change includes the effects of switching both the rules and the player.
 
-![Baseline H, post-learning H, gain and gain rank for nine models](benchmarks/smb1-three-stage/ranking-en.svg)
+![Baseline score, post-learning score, gain and gain rank for ten models](benchmarks/smb1-three-stage/ranking-en.svg)
 
-H is the harmonic mean of the three stage means. The chart is ordered by post-learning H. The right column ranks gains by ΔH (frozen H minus baseline H).
+Each model’s score is twice the arithmetic mean of its three stage means. The chart is ordered by post-learning score. The right column ranks gains by Δ (frozen score minus baseline score).
 
-| Episode scores (81 per phase) | Baseline | After self-learning |
+| Episode scores (90 per phase) | Baseline | After self-learning |
 | --- | ---: | ---: |
-| 1-1 mean | 12.80 | 18.66 |
-| 2-1 mean | 9.44 | 11.28 |
-| 1-4 mean | 10.91 | 16.69 |
+| 1-1 mean | 11.87 | 18.29 |
+| 2-1 mean | 10.22 | 11.59 |
+| 1-4 mean | 11.19 | 18.38 |
 | Best single episode | 41.61 | 54.41 |
 
 [How to read the results](benchmarks/smb1-three-stage/READING.en.md) · [Stage scores and replay ledger](benchmarks/smb1-three-stage/README.en.md) · [Protocol](benchmarks/smb1-three-stage/SPEC.en.md) · [Episode data](benchmarks/smb1-three-stage/runs.csv)
@@ -37,11 +37,11 @@ Each pair shares a stage and start timing (warm-up frames in parentheses). The l
 
 | Case | Baseline · learner plays | After self-learning · Hydrogen follows the rules |
 | --- | --- | --- |
-| **Increase · MiniMax M4** (largest ΔH)<br>2-1 · s1 (11 frames)<br>Δ +26.40 | ![MiniMax M4 2-1 s1 baseline](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 frozen](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
+| **Increase · MiniMax M4** (largest Δ)<br>2-1 · s1 (11 frames)<br>Δ +26.40 | ![MiniMax M4 2-1 s1 baseline](benchmarks/smb1-three-stage/media/minimax-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![MiniMax M4 2-1 s1 frozen](benchmarks/smb1-three-stage/media/minimax-2-1-s1-frozen.gif)<br>**33.04** · x=1528 (47.2%) |
 | **Near match · DeepSeek Flash**<br>1-4 · s3 (47 frames)<br>Δ +0.57 | ![DeepSeek Flash 1-4 s3 baseline](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-baseline.gif)<br>**13.09** · x=452 (18.7%) | ![DeepSeek Flash 1-4 s3 frozen](benchmarks/smb1-three-stage/media/deepseek-flash-1-4-s3-frozen.gif)<br>**13.66** · x=470 (19.5%) |
 | **Decrease · GPT-6.2 Astra**<br>1-1 · s1 (11 frames)<br>Δ -22.93 | ![GPT-6.2 Astra 1-1 s1 baseline](benchmarks/smb1-three-stage/media/gpt-6.2-astra-1-1-s1-baseline.gif)<br>**41.61** · x=1895 (59.4%) | ![GPT-6.2 Astra 1-1 s1 frozen](benchmarks/smb1-three-stage/media/gpt-6.2-astra-1-1-s1-frozen.gif)<br>**18.68** · x=873 (26.7%) |
 
-These examples illustrate different episode-score changes. MiniMax’s +26.40 is its largest gain across nine pairs, with a median of +9.08. The DeepSeek pair changes little and the Astra pair declines. [See the median pair for each of the nine learners](benchmarks/smb1-three-stage/README.en.md#gallery)
+These examples illustrate different episode-score changes. MiniMax’s +26.40 is its largest gain across nine pairs, with a median of +9.08. The DeepSeek pair changes little and the Astra pair declines. [See the median pair for each of the ten learners](benchmarks/smb1-three-stage/README.en.md#gallery)
 
 <a id="verify"></a>
 

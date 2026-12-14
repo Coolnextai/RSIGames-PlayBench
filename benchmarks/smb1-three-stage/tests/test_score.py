@@ -23,12 +23,12 @@ class ReleaseTests(unittest.TestCase):
 
     def test_published_scores(self):
         groups = score.load_scores(score.CSV_PATH)
-        baseline, _ = score.aggregate(groups["minimax-m4"]["evaluation"])
-        frozen, _ = score.aggregate(groups["minimax-m4"]["blind"])
-        self.assertEqual(round(frozen - baseline, 2), 12.27)
+        baseline, _ = score.aggregate(groups["gpt-6.3-astra"]["evaluation"])
+        frozen, _ = score.aggregate(groups["gpt-6.3-astra"]["blind"])
+        self.assertEqual(round(frozen - baseline, 2), 18.89)
         display, model, *means = score.leaderboard(score.CSV_PATH)[0]
-        self.assertEqual((model, round(display, 2)), ("minimax-m4", 58.81))
-        self.assertEqual([round(value, 2) for value in means], [18.74, 21.63, 16.26])
+        self.assertEqual((model, round(display, 2)), ("gpt-6.3-astra", 41.88))
+        self.assertEqual([round(value, 2) for value in means], [14.93, 14.38, 33.52])
 
     def test_ranking_charts_match_release_data(self):
         data = charts.rows()
@@ -73,8 +73,8 @@ class ReleaseTests(unittest.TestCase):
     def test_display_scale_and_zero_stage(self):
         stages = {s: [12, 12, 12] for s in score.STAGES}
         stages["2-1"] = [0, 0, 0]
-        self.assertEqual(score.aggregate(stages)[0], 0)
-        self.assertEqual([score.display_score(h) for h in (0, 19, 100)], [0, 60, 100])
+        self.assertEqual(score.aggregate(stages)[0], 16)
+        self.assertEqual([score.display_score(m) for m in (0, 20, 50)], [0, 40, 100])
 
     def test_equal_frozen_scores_share_rank(self):
         fixed = {s: [10, 10, 10] for s in score.STAGES}

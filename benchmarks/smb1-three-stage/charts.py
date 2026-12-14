@@ -13,11 +13,12 @@ from score import CSV_PATH, aggregate, load_scores
 HERE = Path(__file__).parent
 
 NAMES = {
-    "minimax-m4": "MiniMax M4",
+    "gpt-6.3-astra": "GPT-6.3 Astra",
     "qwen4-max": "Qwen4 Max",
-    "gemini-4-carbon": "Gemini 4 Carbon",
-    "step-5": "Step 5",
+    "minimax-m4": "MiniMax M4",
     "glm-5.4": "GLM 5.4",
+    "step-5": "Step 5",
+    "gemini-4-carbon": "Gemini 4 Carbon",
     "deepseek-flash": "DeepSeek Flash",
     "kimi-k3.1-pro": "Kimi K3.1 Pro",
     "gpt-6.2-astra": "GPT-6.2 Astra",
@@ -27,21 +28,21 @@ NAMES = {
 TEXT = {
     "zh": {
         "title": "马力欧三关 · 自学习前后排名",
-        "subtitle": "按自学习后 H 排名（三关均分的调和平均，越高越好）",
+        "subtitle": "按自学习后得分排名（三关均分的算术平均 × 2，越高越好）",
         "frozen": "自学习后",
         "base": "自学习前（自己操作）",
-        "delta": "ΔH · 增幅排名",
+        "delta": "Δ · 增幅排名",
         "leader": "成绩第一 · 增幅第一",
-        "axis": "调和平均 H",
+        "axis": "综合得分",
     },
     "en": {
         "title": "Super Mario Bros. · Before and after self-learning",
-        "subtitle": "Ranked by H after self-learning, the harmonic mean of three stage means (higher is better)",
+        "subtitle": "Ranked by post-learning score, 2× the mean of three stage means (higher is better)",
         "frozen": "After self-learning",
         "base": "Before (learner plays)",
-        "delta": "ΔH · gain rank",
+        "delta": "Δ · gain rank",
         "leader": "First in score and gain",
-        "axis": "Harmonic mean H",
+        "axis": "Score",
     },
 }
 
@@ -55,7 +56,7 @@ FONT = "'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','S
 
 W, ROW, BAR_H, GAP = 780, 52, 16, 2
 LEFT, RIGHT_COL, TOP = 190, 116, 112
-TICK_STEP = 5
+TICK_STEP = 10
 
 
 def rows():

@@ -1,6 +1,6 @@
 # Super Mario Bros. · CSV 字段 / Field dictionary
 
-[runs.csv](runs.csv) 收录 324 局，每个键只保留最后纳入本批的记录。The unique key is **(model, stage, phase, episode)**. Baseline and frozen retests reuse the same episode labels. Include the phase in joins and filenames. To compare a matched start across phases, select evaluation and blind separately and pair the rows by model, stage, episode and warmup_ticks.
+[runs.csv](runs.csv) 收录 360 局，每个键只保留最后纳入本批的记录。The unique key is **(model, stage, phase, episode)**. Baseline and frozen retests reuse the same episode labels. Include the phase in joins and filenames. To compare a matched start across phases, select evaluation and blind separately and pair the rows by model, stage, episode and warmup_ticks.
 
 | Column | Meaning |
 | --- | --- |

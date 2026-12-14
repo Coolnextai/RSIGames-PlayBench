@@ -57,6 +57,28 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 score.load_scores(path)
 
+    def test_invalid_clear_flags_are_rejected(self):
+        for cleared in ("", "unknown", " 1 ", None):
+            with self.subTest(cleared=cleared), tempfile.TemporaryDirectory() as directory:
+                rows = read_csv("runs.csv")
+                target = next(row for row in rows if (
+                    row["model"], row["stage"], row["phase"], row["episode"]
+                ) == ("claude-opus-5-5", "1-1", "blind", "eval_1-1_s1"))
+                self.assertEqual(target["cleared"], "0")
+                target["score"] = "98.5"
+                if cleared is None:
+                    for row in rows:
+                        row.pop("cleared")
+                else:
+                    target["cleared"] = cleared
+                path = Path(directory) / "runs.csv"
+                with path.open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=rows[0])
+                    writer.writeheader()
+                    writer.writerows(rows)
+                with self.assertRaisesRegex(ValueError, "Invalid cleared flag"):
+                    score.load_scores(path)
+
     def test_replay_ledger_matches_included_runs(self):
         def key(row):
             return tuple(row[k] for k in ("model", "stage", "phase", "episode"))

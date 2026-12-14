@@ -53,6 +53,6 @@ make charts
 python3 benchmarks/smb1-three-stage/score.py --ci
 ~~~
 
-在仓库根目录运行，只需 Python 3 标准库和 make。 [324 局录像与源码](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05) · [历史 World 1-1](benchmarks/world-1-1/README.md) · [更早的评测](archive/README.md)
+在仓库根目录运行，只需 Python 3 标准库和 make。 [360 局录像与源码](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14) · [历史 World 1-1](benchmarks/world-1-1/README.md) · [更早的评测](archive/README.md)
 
 自有代码采用 Apache-2.0，原创文档与数据采用 CC BY 4.0。游戏画面权利归原权利人。仓库不分发 ROM。 [许可与署名](LICENSE) · [上游框架](https://github.com/Coolnextai/RSIGames-Play) · [后续计划](ROADMAP.md)

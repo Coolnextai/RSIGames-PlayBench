@@ -75,7 +75,7 @@ Each pair shares a stage and start timing (warm-up frames in parentheses). The l
 | **GPT-6.2 Astra**<br>2-1 · s3 (47 frames)<br>Δ -2.49 | ![GPT-6.2 Astra 2-1 s3 baseline](media/gpt-6.2-astra-2-1-s3-baseline.gif)<br>**10.88** · x=530 (15.5%) | ![GPT-6.2 Astra 2-1 s3 frozen](media/gpt-6.2-astra-2-1-s3-frozen.gif)<br>**8.39** · x=418 (12.0%) |
 | **Claude Opus 5.5**<br>2-1 · s1 (11 frames)<br>Δ +0.71 | ![Claude Opus 5.5 2-1 s1 baseline](media/claude-opus-5-5-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![Claude Opus 5.5 2-1 s1 frozen](media/claude-opus-5-5-2-1-s1-frozen.gif)<br>**7.35** · x=371 (10.5%) |
 
-To watch the full recordings, extract the release, open index.html and select the learner, stage, start and phase listed above. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
+To watch the full recordings, extract the release, open index.html and select the learner, stage, start and phase listed above. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14)
 
 <a id="replays"></a>
 
@@ -120,4 +120,4 @@ make charts
 python3 benchmarks/smb1-three-stage/score.py --ci
 ~~~
 
-Open index.html in the extracted release to browse the included videos by learner, stage and phase. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05) · [Protocol](SPEC.en.md) · [Per-run CSV](runs.csv)
+Open index.html in the extracted release to browse the included videos by learner, stage and phase. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14) · [Protocol](SPEC.en.md) · [Per-run CSV](runs.csv)

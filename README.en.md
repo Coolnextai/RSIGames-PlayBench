@@ -53,6 +53,6 @@ make charts
 python3 benchmarks/smb1-three-stage/score.py --ci
 ~~~
 
-Run from the repository root with make and the Python 3 standard library. [324 recordings and source](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05) · [Historical World 1-1](benchmarks/world-1-1/README.en.md) · [Earlier benchmarks](archive/README.md)
+Run from the repository root with make and the Python 3 standard library. [360 recordings and source](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14) · [Historical World 1-1](benchmarks/world-1-1/README.en.md) · [Earlier benchmarks](archive/README.md)
 
 Project code uses Apache-2.0 and original documents and data use CC BY 4.0. Game footage belongs to its rights holders. No ROM is distributed. [Attribution](LICENSE) · [Upstream framework](https://github.com/Coolnextai/RSIGames-Play) · [Roadmap](ROADMAP.md)

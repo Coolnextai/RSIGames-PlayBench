@@ -71,4 +71,4 @@ From the repository root:
 make verify
 ```
 
-The script checks every episode score and recomputes baseline score, frozen score and Δ. Full videos and source are in the [release package](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05); field definitions are in [FIELDS.md](FIELDS.md).
+The script checks every episode score and recomputes baseline score, frozen score and Δ. Full videos and source are in the [release package](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14); field definitions are in [FIELDS.md](FIELDS.md).

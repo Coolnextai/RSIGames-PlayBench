@@ -71,4 +71,4 @@ PlayBench 关注的问题是：**一个模型能否通过亲自玩、观察结�
 make verify
 ```
 
-脚本逐局核对单局分，并重新计算基础得分、冻结得分与 Δ。完整录像与源码见[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)，字段定义见 [FIELDS.md](FIELDS.md)。
+脚本逐局核对单局分，并重新计算基础得分、冻结得分与 Δ。完整录像与源码见[发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14)，字段定义见 [FIELDS.md](FIELDS.md)。

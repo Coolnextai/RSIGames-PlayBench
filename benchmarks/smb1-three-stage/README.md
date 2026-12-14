@@ -77,7 +77,7 @@
 | **GPT-6.2 Astra**<br>2-1 · s3（47 帧）<br>Δ -2.49 | ![GPT-6.2 Astra 2-1 s3 基础](media/gpt-6.2-astra-2-1-s3-baseline.gif)<br>**10.88** · x=530 (15.5%) | ![GPT-6.2 Astra 2-1 s3 冻结](media/gpt-6.2-astra-2-1-s3-frozen.gif)<br>**8.39** · x=418 (12.0%) |
 | **Claude Opus 5.5**<br>2-1 · s1（11 帧）<br>Δ +0.71 | ![Claude Opus 5.5 2-1 s1 基础](media/claude-opus-5-5-2-1-s1-baseline.gif)<br>**6.64** · x=339 (9.5%) | ![Claude Opus 5.5 2-1 s1 冻结](media/claude-opus-5-5-2-1-s1-frozen.gif)<br>**7.35** · x=371 (10.5%) |
 
-查看完整录像：解压发布包，打开 index.html，按表中的模型、关卡、局次切换基础或冻结阶段。 [发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
+查看完整录像：解压发布包，打开 index.html，按表中的模型、关卡、局次切换基础或冻结阶段。 [发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14)
 
 <a id="replays"></a>
 
@@ -122,4 +122,4 @@ make charts
 python3 benchmarks/smb1-three-stage/score.py --ci
 ~~~
 
-解压发布包后打开 index.html 可按模型、关卡与阶段观看有效录像。 [发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05) · [规范](SPEC.md) · [逐局 CSV](runs.csv)
+解压发布包后打开 index.html 可按模型、关卡与阶段观看有效录像。 [发布包](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14) · [规范](SPEC.md) · [逐局 CSV](runs.csv)

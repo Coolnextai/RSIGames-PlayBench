@@ -17,7 +17,7 @@
 | final_power_level | 终局形态。Final power level, with 0 for small Mario and ≥1 for a powered-up form. |
 | result | Observed terminal labels: mario_died (死亡), stalled_limit (停滞上限), stopped (运行停止). A terminal label alone does not identify an infrastructure fault. |
 | supplemental_replay | 1 = this included episode came from a supplemental run, 0 = unflagged. Join to [replays.csv](replays.csv) on the full key. |
-| video | MP4 path relative to the extracted [release ZIP](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05). The same directory holds episode.json and result.json. |
+| video | MP4 path relative to the extracted [release ZIP](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14). The same directory holds episode.json and result.json. |
 
 ## 补跑索引 / Replay ledger
 

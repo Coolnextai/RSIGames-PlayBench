@@ -2,7 +2,7 @@
 
 [简体中文](SPEC.md) · [Results and replay ledger](README.en.md) · [Field dictionary](FIELDS.md)
 
-This document describes the batch released on 2026-12-05 (UTC). The release tag and ZIP retain the collection identifier `mario-v3-2026-12-05`. Archive paths are relative to the extracted ZIP. [Release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05)
+The current [runs.csv](runs.csv) matches the [2026-12-14 release (10 models, 360 episodes)](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-14). Archive paths are relative to the extracted ZIP.
 
 ## Tasks, roles and budgets
 
@@ -18,7 +18,15 @@ This document describes the batch released on 2026-12-05 (UTC). The release tag 
 | Training (training) | 6 | 0, 8, 16, 24, 32, 40 | The learner writes and revises stage-specific rules. Gemini 4 Hydrogen plays |
 | Frozen retest (blind) | 3 | 11, 29, 47 | Hydrogen executes the selected frozen checkpoint on the training stage |
 
-Baseline and retest share start positions, timings and stage tick limits. Both the decision model and rules change. Baseline sample_ticks is 30. Among frozen retests, 78 used 25 and three used 20. Among training episodes, 160 used 25 and two used 20. Each episode.json records the policy. The tick limit controls a different budget from request counts and wall time. Each learner trained once per stage, with reviews and trials recorded in addition to the six training episodes. The phase difference cannot isolate the effect of learning, and the batch contains no held-out stages.
+Baseline and retest share start positions, warm-up, and stage tick limits. Both the decision model and rules change. The tick limit controls a different budget from request counts and wall time. Each learner trained once per stage, with reviews and trials recorded in addition to the six training episodes. The phase difference cannot isolate the effect of learning, and the batch contains no held-out stages.
+
+For each `video` in [runs.csv](runs.csv), read `policy.sample_ticks` from the adjacent `episode.json`. This excludes superseded attempts. Entries below are **episode count × sampling interval in frames**.
+
+| Scope | Baseline | Training | Frozen retest |
+| --- | --- | --- | --- |
+| [2026-12-05 release](https://github.com/Coolnextai/RSIGames-PlayBench/releases/tag/mario-v3-2026-12-05) (9 models, 324 episodes) | 81 × 30 | 160 × 25, 2 × 20 | 78 × 25, 3 × 20 |
+| Added GPT-6.3 Astra episodes (36) | 9 × 25 | 18 × 25 | 9 × 25 |
+| 2026-12-14 release (360 episodes) | 81 × 30, 9 × 25 | 178 × 25, 2 × 20 | 87 × 25, 3 × 20 |
 
 ## Execution and freeze evidence
 

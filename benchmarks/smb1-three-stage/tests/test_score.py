@@ -1,4 +1,5 @@
 import csv
+import random
 import sys
 import tempfile
 import unittest
@@ -75,6 +76,20 @@ class ReleaseTests(unittest.TestCase):
         stages["2-1"] = [0, 0, 0]
         self.assertEqual(score.aggregate(stages)[0], 16)
         self.assertEqual([score.display_score(m) for m in (0, 20, 50)], [0, 40, 100])
+
+    def test_rank_intervals_ignore_csv_row_order(self):
+        rows = read_csv("runs.csv")
+        expected = score.rank_intervals(score.load_scores(score.CSV_PATH))
+        for seed in (3, 11, 42):
+            with self.subTest(shuffle_seed=seed), tempfile.TemporaryDirectory() as directory:
+                shuffled = rows.copy()
+                random.Random(seed).shuffle(shuffled)
+                path = Path(directory) / "runs.csv"
+                with path.open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=rows[0])
+                    writer.writeheader()
+                    writer.writerows(shuffled)
+                self.assertEqual(score.rank_intervals(score.load_scores(path)), expected)
 
     def test_equal_frozen_scores_share_rank(self):
         fixed = {s: [10, 10, 10] for s in score.STAGES}

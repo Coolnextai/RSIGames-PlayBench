@@ -1,6 +1,6 @@
 # 马力欧三关评测与后续计划 · Roadmap
 
-本批已发布九个模型的同关冻结复测、基础对照与补跑索引。[中文成绩](benchmarks/smb1-three-stage/README.md) · [English results](benchmarks/smb1-three-stage/README.en.md)
+本批已发布十个模型的同关冻结复测、基础对照与补跑索引。[中文成绩](benchmarks/smb1-three-stage/README.md) · [English results](benchmarks/smb1-three-stage/README.en.md)
 
 ## v4 采集前 / Before collection
 

@@ -15,7 +15,7 @@
 | [适配器 / adapter v0.2](../archive/smb1-v1/replay-protocol.md) | v1 的回放与标定协议草案。Archived design for converting controller input to frame events. |
 | [短任务 / short tasks (smb1-v2)](../archive/smb1-v2/README.en.md) | 已归档，2026-12-02 实测的 20 道公开题。Archived results on 20 public tasks. Jump success requires four consecutive grounded frames in the target area (eight in v1). |
 | [World 1-1 v1.0.1](../benchmarks/world-1-1/SPEC.md) | 历史单关规范，固定结构化观测、10 秒时限与推进分档。Historical single-stage execution profile. [v1.0 与历史实验 / Historical conformance](../benchmarks/world-1-1/conformance-2026-12-03.md) |
-| [马力欧三关 / Three-stage Mario](../benchmarks/smb1-three-stage/SPEC.md) | 2026-12-05 (UTC) 发布。每模型每关基础 3 局、训练 6 局、Hydrogen 同关冻结复测 3 局。Three stages, nine learners, one training campaign per learner and stage. |
+| [马力欧三关 / Three-stage Mario](../benchmarks/smb1-three-stage/SPEC.md) | 每模型每关基础 3 局、训练 6 局、Hydrogen 同关冻结复测 3 局。Three stages, ten learners, one training campaign per learner and stage. |
 | [实时整局评测标准 / real-time protocol v2.0](realtime-protocol-v2.md) | 跨游戏三档评测规约，适用于整局实时任务。Three-tier protocol for full real-time episodes. |
 | [learning-layer-v2](../benchmarks/world-1-1/README.en.md) | 1-1 整关实验的外部学习框架。The experimental learning framework used for World 1-1. Its original runner and rule-revision code await publication. |
 | `ckpt-r5` / `ckpt-r10` | 连同规则作者标识冻结轮次。Astra 与 Neon 各自的五轮截点在原索引都叫 v4，Astra 十轮截点为 v5。The aliases name model-specific freeze rounds. Training logs retain their original evolving rule labels. |

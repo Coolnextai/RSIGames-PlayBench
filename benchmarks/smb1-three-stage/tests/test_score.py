@@ -24,12 +24,12 @@ class ReleaseTests(unittest.TestCase):
 
     def test_published_scores(self):
         groups = score.load_scores(score.CSV_PATH)
-        baseline, _ = score.aggregate(groups["minimax-m4"]["evaluation"])
-        frozen, _ = score.aggregate(groups["minimax-m4"]["blind"])
-        self.assertEqual(round(frozen - baseline, 2), 12.27)
+        baseline, _ = score.aggregate(groups["gpt-6.3-astra"]["evaluation"])
+        frozen, _ = score.aggregate(groups["gpt-6.3-astra"]["blind"])
+        self.assertEqual(round(frozen - baseline, 2), 18.89)
         display, model, *means = score.leaderboard(score.CSV_PATH)[0]
-        self.assertEqual((model, round(display, 2)), ("minimax-m4", 58.81))
-        self.assertEqual([round(value, 2) for value in means], [18.74, 21.63, 16.26])
+        self.assertEqual((model, round(display, 2)), ("gpt-6.3-astra", 41.88))
+        self.assertEqual([round(value, 2) for value in means], [14.93, 14.38, 33.52])
 
     def test_ranking_charts_match_release_data(self):
         data = charts.rows()
@@ -74,20 +74,22 @@ class ReleaseTests(unittest.TestCase):
     def test_display_scale_and_zero_stage(self):
         stages = {s: [12, 12, 12] for s in score.STAGES}
         stages["2-1"] = [0, 0, 0]
-        self.assertEqual(score.aggregate(stages)[0], 0)
-        self.assertEqual([score.display_score(h) for h in (0, 19, 100)], [0, 60, 100])
+        self.assertEqual(score.aggregate(stages)[0], 16)
+        self.assertEqual([score.display_score(m) for m in (0, 20, 50)], [0, 40, 100])
 
     def test_rank_intervals_ignore_csv_row_order(self):
         rows = read_csv("runs.csv")
-        random.Random(3).shuffle(rows)
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "runs.csv"
-            with path.open("w", newline="", encoding="utf-8") as stream:
-                writer = csv.DictWriter(stream, fieldnames=rows[0])
-                writer.writeheader()
-                writer.writerows(rows)
-            actual = score.rank_intervals(score.load_scores(path))
-        self.assertEqual(actual, score.rank_intervals(score.load_scores(score.CSV_PATH)))
+        expected = score.rank_intervals(score.load_scores(score.CSV_PATH))
+        for seed in (3, 11, 42):
+            with self.subTest(shuffle_seed=seed), tempfile.TemporaryDirectory() as directory:
+                shuffled = rows.copy()
+                random.Random(seed).shuffle(shuffled)
+                path = Path(directory) / "runs.csv"
+                with path.open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.DictWriter(stream, fieldnames=rows[0])
+                    writer.writeheader()
+                    writer.writerows(shuffled)
+                self.assertEqual(score.rank_intervals(score.load_scores(path)), expected)
 
     def test_equal_frozen_scores_share_rank(self):
         fixed = {s: [10, 10, 10] for s in score.STAGES}
